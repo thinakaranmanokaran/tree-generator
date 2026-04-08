@@ -1,0 +1,169 @@
+<!-- index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Primary SEO -->
+    <title>Tree to Command Generator | Convert Folder Structure to Bash & CMD</title>
+    <meta name="description"
+        content="Convert directory tree structures into Bash, CMD, or PowerShell commands instantly. Paste your folder structure and generate mkdir, cd, and file commands automatically.">
+    <meta name="keywords"
+        content="tree to command generator, folder structure generator, bash mkdir script, directory tree to commands, cmd folder generator, developer tools, file structure generator">
+    <meta name="author" content="Thinakaran Manokaran">
+    <link rel="canonical" href="https://thinakaranmanokaran.github.io/tree-generator/">
+
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#020617">
+
+    <!-- Favicon -->
+    <link rel="icon" href="public/favicon-dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="public/favicon-light.png" media="(prefers-color-scheme: light)">
+
+    <!-- Open Graph (Facebook / LinkedIn) -->
+    <meta property="og:title" content="Tree to Command Generator">
+    <meta property="og:description"
+        content="Instantly convert folder tree structures into Bash, CMD, or PowerShell commands.">
+    <meta property="og:image" content="https://thinakaranmanokaran.github.io/tree-generator/public/preview.png">
+    <meta property="og:url" content="https://thinakaranmanokaran.github.io/tree-generator/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tree Generator">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tree to Command Generator">
+    <meta name="twitter:description" content="Convert folder structures into terminal commands instantly.">
+    <meta name="twitter:image" content="https://thinakaranmanokaran.github.io/tree-generator/public/preview.png">
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JSON-LD (Google Rich Results) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Tree to Command Generator",
+        "url": "https://thinakaranmanokaran.github.io/tree-generator/",
+        "description": "Convert directory tree structures into Bash, CMD, or PowerShell commands instantly.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": {
+            "@type": "Person",
+            "name": "Thinakaran Manokaran",
+            "url": "https://thinakaran.dev/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <div class="header">
+            <div class="header-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                </svg>
+            </div>
+            <div class="header-text">
+                <h1>Tree → Command Generator</h1>
+                <p>Paste a folder tree · Get shell commands</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <!-- Input Section -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-label">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3h6l3 3h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                        </svg>
+                        Folder Tree Input
+                    </div>
+                </div>
+                <textarea id="treeInput" placeholder="project/
+├── src/
+│   ├── index.js
+│   └── utils/
+│       └── helper.js
+├── public/
+│   └── index.html
+└── package.json"></textarea>
+            </div>
+
+            <!-- Action Section -->
+            <div class="section">
+                <div class="actions">
+                    <button class="btn-generate" onclick="generate()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        Generate Commands
+                    </button>
+                    <span class="badge" id="lineCount"></span>
+                </div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-label">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <polyline points="9 3 9 21" />
+                            <polyline points="3 9 21 9" />
+                        </svg>
+                        Shell Output
+                    </div>
+                    <button class="btn-copy" id="copyBtn" onclick="copyOutput()">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+
+                <div class="output-wrapper">
+                    <div class="output-toolbar">
+                        <div class="output-dots">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <span class="output-lang">bash</span>
+                    </div>
+                    <pre id="output" class="empty"></pre>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">tree-to-cmd &nbsp;·&nbsp; shell command generator &nbsp;·&nbsp; <a
+                href="https://thinakaran.dev/" target="_blank">Thinakaran Manokaran</a></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
