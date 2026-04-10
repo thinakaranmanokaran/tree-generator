@@ -1,3 +1,50 @@
+let currentShell = "bash";
+
+const dropdown = document.querySelector(".dropdown");
+const selected = document.getElementById("selectedShell");
+const options = document.getElementById("dropdownOptions");
+
+selected.addEventListener("click", () => {
+    dropdown.classList.toggle("open");
+});
+
+options.querySelectorAll("div").forEach(option => {
+    option.addEventListener("click", () => {
+        currentShell = option.dataset.value;
+        selected.textContent = currentShell;
+        dropdown.classList.remove("open");
+
+        generate(); // 🔥 regenerate commands instantly
+    });
+});
+
+// close when clicking outside
+document.addEventListener("click", (e) => {
+    if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove("open");
+    }
+});
+
+function getCommands(name, isDir) {
+    if (currentShell === "bash") {
+        return isDir
+            ? [`mkdir ${name}`, `cd ${name}`]
+            : [`touch ${name}`];
+    }
+
+    if (currentShell === "cmd") {
+        return isDir
+            ? [`mkdir ${name}`, `cd ${name}`]
+            : [`type nul > ${name}`];
+    }
+
+    if (currentShell === "powershell") {
+        return isDir
+            ? [`New-Item -ItemType Directory ${name}`, `cd ${name}`]
+            : [`New-Item ${name} -ItemType File`];
+    }
+}
+
 function generate() {
     const input = document.getElementById("treeInput").value;
     const output = document.getElementById("output");
@@ -54,11 +101,12 @@ function generate() {
         }
 
         if (isDir) {
-            commands.push(`mkdir ${name}`);
-            commands.push(`cd ${name}`);
+            const cmds = getCommands(name, true);
+            commands.push(...cmds);
             dirStack.push({ name, depth });
         } else {
-            commands.push(`touch ${name}`);
+            const cmds = getCommands(name, false);
+            commands.push(...cmds);
         }
     }
 
