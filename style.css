@@ -366,6 +366,10 @@ pre.empty::before {
     transition: background 0.2s;
 }
 
+.dropdown::selection{
+    background: none;
+}
+
 .dropdown-options div:hover {
     background: var(--surface-3);
     color: var(--text-primary);

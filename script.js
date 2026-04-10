@@ -25,6 +25,7 @@ document.addEventListener("click", (e) => {
     }
 });
 
+// Given a name and whether it's a directory, return the appropriate commands for the current shell.
 function getCommands(name, isDir) {
     if (currentShell === "bash") {
         return isDir
